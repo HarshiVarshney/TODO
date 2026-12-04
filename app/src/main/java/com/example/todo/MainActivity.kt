@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
-    private val tasks = mutableListOf<task>()
+    val tasks = mutableListOf<task>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,8 +22,8 @@ class MainActivity : AppCompatActivity() {
         addButton.setOnClickListener {
 
             val taskObj = task(input.text.toString().trim())
-
-            Log.d("MainActivity" , "Task added: $taskObj")
+            tasks.add(taskObj)
+            Log.d("MainActivity" , "Task added: ${taskObj.name}")
 
             if (taskObj.name.isNotEmpty()) {
                 tasks.add(taskObj)
@@ -38,9 +38,10 @@ class MainActivity : AppCompatActivity() {
                 container.addView(checkBox)
                 input.text.clear()
 
-            } else {
+            }
+            else {
             Toast.makeText(this, "Enter a task!", Toast.LENGTH_SHORT).show()
-        }
+            }
 
         }
 
