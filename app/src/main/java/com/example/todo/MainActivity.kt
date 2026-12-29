@@ -20,29 +20,30 @@ class MainActivity : AppCompatActivity() {
         val clearButton = findViewById<Button>(R.id.clearbtn)
 
         addButton.setOnClickListener {
+            val taskText = input.text.toString().trim()
+            if (taskText.isNotEmpty()){
+                val taskobj = Task(taskText)
+                if (!tasks.contains(taskobj)){
+                    tasks.add(taskobj)
+                    Log.d("MainActivity" , "Task added: ${tasks}")
 
-            val taskObj = task(input.text.toString().trim())
-            tasks.add(taskObj)
-            Log.d("MainActivity" , "Task added: ${taskObj.name}")
+                    val checkBox = CheckBox(this)
+                    checkBox.text = taskobj.name
+                    checkBox.textSize = 17f
+                    checkBox.setTextColor(Color.BLACK)
+                    checkBox.setPadding(12, 12, 12, 12)
+                    checkBox.setBackgroundColor(Color.WHITE)
 
-            if (taskObj.name.isNotEmpty()) {
-                tasks.add(taskObj)
-
-                val checkBox = CheckBox(this)
-                checkBox.text = taskObj.name
-                checkBox.textSize = 17f
-                checkBox.setTextColor(Color.BLACK)
-                checkBox.setPadding(12, 12, 12, 12)
-                checkBox.setBackgroundColor(Color.WHITE)
-
-                container.addView(checkBox)
-                input.text.clear()
-
+                    container.addView(checkBox)
+                    input.text.clear()
+                }
+                else{
+                    Toast.makeText(this, "Task already exists!", Toast.LENGTH_SHORT).show()
+                }
             }
-            else {
-            Toast.makeText(this, "Enter a task!", Toast.LENGTH_SHORT).show()
+            else{
+                Toast.makeText(this, "Enter a task!", Toast.LENGTH_SHORT).show()
             }
-
         }
 
         clearButton.setOnClickListener {
